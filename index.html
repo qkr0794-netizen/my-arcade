@@ -4,27 +4,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>홍길동의 작품 포트폴리오</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&family=Silkscreen&display=swap">
   <link rel="stylesheet" href="common.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- 배경 장면 -->
-  <div class="stars"></div>
-  <div class="moon"></div>
-  <div class="snow"></div>
-  <div class="snow2"></div>
-  <svg class="scenery" viewBox="0 0 1440 190" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-    <path d="M0 120 L130 78 L250 104 L390 50 L530 96 L670 60 L810 100 L960 44 L1100 92 L1250 64 L1440 106 L1440 190 L0 190Z" fill="#16294A"/>
-    <path d="M0 120 L130 78 L160 88 L120 90Z M390 50 L430 66 L380 64Z M960 44 L1000 60 L950 58Z" fill="#E6ECF5" opacity=".55"/>
-    <path d="M0 160 Q 360 124 720 150 T 1440 140 L1440 190 L0 190Z" fill="#0F2030"/>
-    <g id="trees" fill="#0A1824"></g>
-    <rect x="0" y="176" width="1440" height="14" fill="#DCE6F0" opacity=".18"/>
-  </svg>
-
   <nav class="site-nav">
     <div class="inner">
-      <a class="logo" href="index.html">🌱 홍길동</a>
+      <a class="logo" href="index.html">홍길동 <span class="logo-tag">ARCADE</span></a>
       <ul>
         <li><a href="index.html" aria-current="page">홈</a></li>
         <li><a href="index.html#works">작품</a></li>
@@ -34,80 +24,87 @@
     </div>
   </nav>
 
-  <!-- 전구 가랜드 -->
-  <div class="garland" id="garland" aria-hidden="true">
-    <svg viewBox="0 0 100 20" preserveAspectRatio="none">
-      <path d="M0 0 Q12.5 28 25 0 Q37.5 28 50 0 Q62.5 28 75 0 Q87.5 28 100 0" fill="none" stroke="rgba(30,60,45,.9)" stroke-width="1.2" vector-effect="non-scaling-stroke"/>
-    </svg>
-  </div>
-
   <main class="container">
 
     <!-- 내 소개 -->
     <section id="about" class="hero">
-      <div class="avatar">🌱</div>
-      <div>
-        <h1>홍길동의 <span>작품 포트폴리오</span></h1>
-        <p>마케팅팀 직장인 · 코드는 몰라도 괜찮아요, AI와 함께 직접 만들어 본 웹 게임과 3D 작품을 모았습니다.</p>
-        <div class="badges">
-          <span>🎁 작품 <b>3</b>개</span>
-          <span>🎮 2D · 3D 게임</span>
-          <span>🤖 AI와 함께 제작</span>
-        </div>
+      <div class="avatar" aria-hidden="true">🕹️</div>
+      <div class="hero-text">
+        <h1>홍길동의 작품 포트폴리오</h1>
+        <p>코드를 몰라도 AI(Claude)와 함께 직접 만든 2D·3D 게임 &amp; 인테리어 아케이드</p>
+      </div>
+      <div class="badges">
+        <span class="badge lime">작품 <b>3</b>개</span>
+        <span class="badge cyan">2D·3D 게임</span>
+        <span class="badge">AI와 함께 제작</span>
       </div>
     </section>
 
     <div class="layout">
       <!-- 작품 -->
-      <section id="works">
-        <h2>작품 <small>카드를 누르면 새 탭에서 열려요</small></h2>
+      <section id="works" aria-label="작품">
         <div class="works">
           <a class="work featured" href="3D실습/game.html" target="_blank">
-            <span class="ribbon">⭐ 대표작</span>
-            <div class="thumb falls"><span class="tag">3D 게임</span>🌊</div>
+            <div class="thumb">
+              <img src="images/thumb-falls.jpg" alt="네온 선으로 그린 폭포 위 통나무 다리" width="800" height="447">
+              <span class="ribbon">대표작</span>
+            </div>
             <div class="body">
+              <div class="kicker"><span class="tag">3D 게임</span><span class="keys">WASD · Space · E</span></div>
               <h3>나이아가라 외나무다리 건너기</h3>
-              <p>1인칭 시점으로 폭포 위 통나무를 점프해 건너고, 안내원에게 완료 뱃지를 받는 미니 RPG.</p>
+              <p>1인칭으로 폭포 위 통나무를 점프해 건너고, 안내원에게 완료 뱃지를 받는 미니 RPG.</p>
               <div class="chips"><span>1인칭 시점</span><span>점프 액션</span><span>완료 뱃지</span></div>
-              <span class="go">도전하기 →</span>
+              <span class="go primary">도전하기 ↗</span>
             </div>
           </a>
           <a class="work small" href="my-arcade/game.html" target="_blank">
-            <div class="thumb arcade"><span class="tag">2D 게임</span>🧱</div>
+            <div class="thumb">
+              <img src="images/thumb-bricks.jpg" alt="네온 벽돌이 줄지어 있는 벽돌깨기 화면" width="800" height="447" loading="lazy">
+              <span class="tag on-img">2D 게임</span>
+            </div>
             <div class="body">
               <h3>벽돌깨기</h3>
-              <p>패들로 공을 튕겨 벽돌을 모두 부수는 클래식 아케이드 게임.</p>
-              <span class="go">플레이하기 →</span>
+              <p>패들로 공을 튕겨 벽돌을 부수는 클래식 아케이드 · 난이도 3단계</p>
+              <div class="foot"><span class="go">플레이하기 →</span><span class="keys">← → · Space</span></div>
             </div>
           </a>
           <a class="work small" href="my-arcade/home-3d.html" target="_blank">
-            <div class="thumb home"><span class="tag">3D</span>🏠</div>
+            <div class="thumb">
+              <img src="images/thumb-home.jpg" alt="네온 선으로 그린 아파트 내부 3D 단면" width="800" height="447" loading="lazy">
+              <span class="tag on-img">3D 뷰어</span>
+            </div>
             <div class="body">
               <h3>우리 집 3D 아파트</h3>
-              <p>우리 집 구조를 3D로 옮겨, 방을 골라 둘러볼 수 있는 인테리어 뷰어.</p>
-              <span class="go">구경하기 →</span>
+              <p>우리 집 구조를 3D로 옮겨, 방을 골라 둘러보는 인테리어 뷰어</p>
+              <div class="foot"><span class="go">구경하기 →</span><span class="keys">드래그 · 휠</span></div>
             </div>
           </a>
         </div>
       </section>
 
       <!-- 방명록 -->
-      <section id="guestbook">
-        <h2>방명록 <small>소감을 남겨 주세요</small></h2>
-        <div class="board">
-          <form class="guest-form" id="guestForm">
-            <input id="nick" type="text" placeholder="닉네임" maxlength="20" required>
-            <textarea id="msg" placeholder="소감을 적어 주세요" maxlength="300" required></textarea>
-            <button type="submit">🎄 남기기</button>
-          </form>
-          <ul class="entries" id="entries"></ul>
-        </div>
+      <section id="guestbook" class="board" aria-labelledby="gb-title">
+        <h2 id="gb-title">방명록 <span class="count" id="count">0</span></h2>
+        <form class="guest-form" id="guestForm">
+          <div class="row">
+            <input id="nick" type="text" placeholder="닉네임 (최대 20자)" maxlength="20" required>
+            <button type="submit">남기기</button>
+          </div>
+          <div class="msg-wrap">
+            <textarea id="msg" placeholder="작품 플레이 소감을 남겨 주세요 (최대 300자)" maxlength="300" required></textarea>
+            <span class="char" id="char">0/300</span>
+          </div>
+        </form>
+        <ul class="entries" id="entries"></ul>
       </section>
     </div>
 
   </main>
 
-  <footer>© 2026 홍길동 · 오늘도 한 걸음씩 · Merry Christmas 🎄</footer>
+  <footer>
+    <span>© 2026 홍길동 · Claude와 함께 만든 개인 작품 아케이드</span>
+    <span class="coin">INSERT COIN</span>
+  </footer>
 
   <script src="script.js"></script>
 </body>

@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>안녕하세요, 클로드코드!</title>
+  <style>
+    html, body {
+      margin: 0;
+      height: 100%;
+    }
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #d6ecff;
+      font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+    }
+    main {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    h1 {
+      margin: 0 0 1rem;
+      padding: 0 1rem;
+      font-size: clamp(1.8rem, 5vw, 3.5rem);
+      color: #4a4a4a;
+      /* 3) 등장 후 위아래로 둥실둥실 */
+      animation: float 3s ease-in-out 1.6s infinite;
+    }
+    /* 1) 글자가 하나씩 아래에서 올라오며 나타남 */
+    h1 .char {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(24px);
+      animation: rise 0.5s ease-out forwards;
+      transition: transform 0.2s, color 0.2s;
+    }
+    /* 2) 마우스를 올리면 글자가 살짝 튀어오르고 색이 바뀜 */
+    h1 .char:hover {
+      color: #2b7bd6;
+      transform: translateY(-8px) scale(1.15);
+    }
+    @keyframes rise {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-10px); }
+    }
+    /* 4) 시계는 살짝 커지면서 서서히 나타남 */
+    #watch, #clock {
+      animation: fadeIn 0.8s ease-out 0.9s both;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+    /* 움직임 줄이기 설정을 켠 사용자에겐 애니메이션 끄기 */
+    @media (prefers-reduced-motion: reduce) {
+      h1, h1 .char, #watch, #clock { animation: none; opacity: 1; transform: none; }
+    }
+    #watch {
+      width: min(62vh, 85vw);
+      height: auto;
+      filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.25));
+    }
+    #clock {
+      margin-top: 0.75rem;
+      font-size: clamp(1rem, 2.5vw, 1.5rem);
+      color: #5a6b7b;
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>안녕하세요, 클로드코드!</h1>
+
+    <svg id="watch" viewBox="0 0 400 560" role="img" aria-label="아날로그 손목시계">
+      <defs>
+        <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#f7e7a1"/>
+          <stop offset="0.45" stop-color="#d4af37"/>
+          <stop offset="0.7" stop-color="#b8892a"/>
+          <stop offset="1" stop-color="#f3dc8a"/>
+        </linearGradient>
+        <linearGradient id="steel" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#8e979f"/>
+          <stop offset="0.5" stop-color="#eef2f5"/>
+          <stop offset="1" stop-color="#8e979f"/>
+        </linearGradient>
+        <radialGradient id="dial" cx="0.4" cy="0.35" r="0.75">
+          <stop offset="0" stop-color="#2f7a55"/>
+          <stop offset="0.6" stop-color="#145238"/>
+          <stop offset="1" stop-color="#0a2e20"/>
+        </radialGradient>
+        <radialGradient id="glass" cx="0.3" cy="0.25" r="0.6">
+          <stop offset="0" stop-color="#ffffff" stop-opacity="0.22"/>
+          <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+
+      <!-- 브레이슬릿 -->
+      <g id="bracelet"></g>
+
+      <!-- 러그 -->
+      <path d="M128 120 L272 120 L260 175 L140 175 Z" fill="url(#steel)"/>
+      <path d="M128 440 L272 440 L260 385 L140 385 Z" fill="url(#steel)"/>
+
+      <!-- 용두 -->
+      <rect x="338" y="266" width="22" height="28" rx="5" fill="url(#gold)" stroke="#9c7a24"/>
+
+      <!-- 케이스 -->
+      <circle cx="200" cy="280" r="148" fill="url(#steel)" stroke="#6d757c" stroke-width="2"/>
+
+      <!-- 톱니 베젤 -->
+      <circle cx="200" cy="280" r="138" fill="url(#gold)"/>
+      <g id="flutes"></g>
+      <circle cx="200" cy="280" r="118" fill="#7a5c18"/>
+
+      <!-- 다이얼 -->
+      <circle cx="200" cy="280" r="115" fill="url(#dial)"/>
+      <g id="minuteTicks"></g>
+      <g id="markers"></g>
+
+      <!-- 로고 / 문구 (오리지널) -->
+      <text x="200" y="232" text-anchor="middle" fill="#f3dc8a"
+            font-family="Georgia, serif" font-size="15" letter-spacing="3">CLAUDE</text>
+      <text x="200" y="246" text-anchor="middle" fill="#cfe3d8"
+            font-family="Georgia, serif" font-size="7" letter-spacing="2">AUTOMATIC</text>
+      <text x="200" y="335" text-anchor="middle" fill="#cfe3d8"
+            font-family="Georgia, serif" font-size="7" letter-spacing="1.5">SEOUL · 2026</text>
+
+      <!-- 날짜 창 -->
+      <rect x="262" y="270" width="26" height="20" rx="2" fill="#ffffff" stroke="url(#gold)" stroke-width="2"/>
+      <text id="date" x="275" y="285" text-anchor="middle" fill="#222"
+            font-family="Arial, sans-serif" font-size="13" font-weight="bold">22</text>
+
+      <!-- 시침 -->
+      <g id="hourHand">
+        <path d="M196 290 L197 225 L200 210 L203 225 L204 290 Z" fill="url(#gold)" stroke="#8a6a1c" stroke-width="0.8"/>
+        <path d="M198.5 280 L199 228 L200 218 L201 228 L201.5 280 Z" fill="#e8fff4" opacity="0.85"/>
+      </g>
+      <!-- 분침 -->
+      <g id="minuteHand">
+        <path d="M197 292 L198 190 L200 178 L202 190 L203 292 Z" fill="url(#gold)" stroke="#8a6a1c" stroke-width="0.8"/>
+        <path d="M199 282 L199.3 193 L200 185 L200.7 193 L201 282 Z" fill="#e8fff4" opacity="0.85"/>
+      </g>
+      <!-- 초침 -->
+      <g id="secondHand">
+        <rect x="199.2" y="175" width="1.6" height="130" fill="#f3dc8a"/>
+        <circle cx="200" cy="200" r="4.5" fill="#f3dc8a"/>
+        <circle cx="200" cy="200" r="2.8" fill="#e8fff4"/>
+      </g>
+      <circle cx="200" cy="280" r="6" fill="url(#gold)" stroke="#8a6a1c"/>
+
+      <!-- 유리 반사 -->
+      <circle cx="200" cy="280" r="115" fill="url(#glass)"/>
+    </svg>
+
+    <div id="clock"></div>
+  </main>
+
+  <script>
+    // 제목 글자를 한 글자씩 나눠서 순서대로 등장시키기
+    const title = document.querySelector("h1");
+    const text = title.textContent;
+    title.setAttribute("aria-label", text);
+    title.textContent = "";
+    [...text].forEach((ch, i) => {
+      const span = document.createElement("span");
+      span.className = "char";
+      span.setAttribute("aria-hidden", "true");
+      span.textContent = ch === " " ? "\u00A0" : ch;
+      span.style.animationDelay = `${i * 0.07}s`;
+      title.appendChild(span);
+    });
+
+    const NS = "http://www.w3.org/2000/svg";
+    const CX = 200, CY = 280;
+
+    function el(tag, attrs, parent) {
+      const node = document.createElementNS(NS, tag);
+      for (const k in attrs) node.setAttribute(k, attrs[k]);
+      parent.appendChild(node);
+      return node;
+    }
+
+    // 톱니 베젤
+    const flutes = document.getElementById("flutes");
+    for (let i = 0; i < 60; i++) {
+      el("rect", {
+        x: CX - 1.6, y: CY - 138, width: 3.2, height: 18, rx: 1,
+        fill: i % 2 ? "#a67c22" : "#fff2bf", opacity: 0.7,
+        transform: `rotate(${i * 6} ${CX} ${CY})`
+      }, flutes);
+    }
+
+    // 분 눈금
+    const ticks = document.getElementById("minuteTicks");
+    for (let i = 0; i < 60; i++) {
+      if (i % 5 === 0) continue;
+      el("rect", {
+        x: CX - 0.6, y: CY - 112, width: 1.2, height: 5,
+        fill: "#cfe3d8", transform: `rotate(${i * 6} ${CX} ${CY})`
+      }, ticks);
+    }
+
+    // 시 인덱스 (3시는 날짜 창)
+    const markers = document.getElementById("markers");
+    for (let h = 0; h < 12; h++) {
+      if (h === 3) continue;
+      const g = el("g", { transform: `rotate(${h * 30} ${CX} ${CY})` }, markers);
+      if (h === 0) {
+        // 12시: 이중 바 인덱스
+        for (const dx of [-7, 2]) {
+          el("rect", {
+            x: CX + dx, y: CY - 108, width: 5, height: 26, rx: 1,
+            fill: "url(#gold)", stroke: "#8a6a1c", "stroke-width": 0.8
+          }, g);
+        }
+      } else {
+        const wide = h === 6 || h === 9;
+        el("rect", {
+          x: CX - (wide ? 4.5 : 3.5), y: CY - 108,
+          width: wide ? 9 : 7, height: wide ? 26 : 20, rx: 1,
+          fill: "url(#gold)", stroke: "#8a6a1c", "stroke-width": 0.8
+        }, g);
+        el("rect", {
+          x: CX - 1.5, y: CY - 105,
+          width: 3, height: wide ? 20 : 14, fill: "#e8fff4", opacity: 0.85
+        }, g);
+      }
+    }
+
+    // 브레이슬릿 (3열 링크)
+    const bracelet = document.getElementById("bracelet");
+    function drawLinks(yStart, yEnd, step) {
+      for (let y = yStart; step > 0 ? y < yEnd : y > yEnd; y += step) {
+        const h = Math.abs(step) - 2;
+        const top = step > 0 ? y : y - h;
+        el("rect", { x: 140, y: top, width: 36, height: h, rx: 3, fill: "url(#steel)", stroke: "#6d757c" }, bracelet);
+        el("rect", { x: 178, y: top, width: 44, height: h, rx: 3, fill: "url(#gold)", stroke: "#9c7a24" }, bracelet);
+        el("rect", { x: 224, y: top, width: 36, height: h, rx: 3, fill: "url(#steel)", stroke: "#6d757c" }, bracelet);
+      }
+    }
+    drawLinks(130, -10, -22);
+    drawLinks(430, 570, 22);
+
+    // 바늘 움직임
+    const hourHand = document.getElementById("hourHand");
+    const minuteHand = document.getElementById("minuteHand");
+    const secondHand = document.getElementById("secondHand");
+    const dateText = document.getElementById("date");
+    const clock = document.getElementById("clock");
+    let lastSecond = -1;
+
+    function tick() {
+      const now = new Date();
+      const ms = now.getMilliseconds();
+      const s = now.getSeconds() + ms / 1000;
+      const m = now.getMinutes() + s / 60;
+      const h = (now.getHours() % 12) + m / 60;
+
+      secondHand.setAttribute("transform", `rotate(${s * 6} ${CX} ${CY})`);
+      minuteHand.setAttribute("transform", `rotate(${m * 6} ${CX} ${CY})`);
+      hourHand.setAttribute("transform", `rotate(${h * 30} ${CX} ${CY})`);
+
+      if (now.getSeconds() !== lastSecond) {
+        lastSecond = now.getSeconds();
+        dateText.textContent = now.getDate();
+        clock.textContent = now.toLocaleString("ko-KR", {
+          year: "numeric", month: "long", day: "numeric", weekday: "short",
+          hour: "2-digit", minute: "2-digit", second: "2-digit"
+        });
+      }
+      requestAnimationFrame(tick);
+    }
+    tick();
+  </script>
+</body>
+</html>

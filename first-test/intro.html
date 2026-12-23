@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>자기소개 | AI 자동화를 배우는 직장인</title>
+  <link rel="stylesheet" href="../common.css">
+  <style>
+    :root {
+      --bg: #FBF7EE;          /* 아이보리 배경 */
+      --surface: #FFFDF8;     /* 카드 배경 */
+      --line: #EADFC9;        /* 테두리 */
+      --text: #3D3229;        /* 본문 (따뜻한 다크 브라운) */
+      --muted: #7A6B5C;       /* 보조 텍스트 */
+      --accent: #C7834A;      /* 포인트 (테라코타) */
+      --accent-soft: #F4E6D4;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      word-break: keep-all;
+    }
+
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 72px 24px 56px;
+    }
+
+    /* 상단 소개 */
+    header {
+      text-align: center;
+      margin-bottom: 64px;
+    }
+    .avatar {
+      width: 88px;
+      height: 88px;
+      margin: 0 auto 20px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      border: 2px solid var(--line);
+      display: grid;
+      place-items: center;
+      font-size: 40px;
+    }
+    .name {
+      font-size: 15px;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
+    }
+    .tagline {
+      font-size: clamp(28px, 5.5vw, 42px);
+      font-weight: 800;
+      line-height: 1.4;
+      letter-spacing: -0.02em;
+    }
+    .tagline em {
+      font-style: normal;
+      color: var(--accent);
+    }
+
+    /* 섹션 공통 */
+    section { margin-bottom: 56px; }
+    h2 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      padding-left: 12px;
+      border-left: 4px solid var(--accent);
+    }
+
+    /* 관심 분야 카드 */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      justify-items: center;
+    }
+    .card {
+      width: 260px;
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 30px 36px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 14px 28px rgba(120, 90, 50, 0.14);
+      border-color: var(--accent);
+    }
+    .card .icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+    .card h3 {
+      font-size: 16px;
+      margin-bottom: 6px;
+    }
+    .card p {
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+
+    /* 연락처 */
+    .contact {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 28px;
+    }
+    .contact p {
+      color: var(--muted);
+      margin-bottom: 18px;
+      font-size: 15px;
+    }
+    .contact ul {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .contact a {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 14.5px;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .contact a:hover {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 24px;
+    }
+
+    @media (max-width: 880px) {
+      .cards { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 720px) {
+      .container { padding-top: 48px; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="site-nav">
+    <div class="inner">
+      <a class="logo" href="../index.html">🌱 홍길동</a>
+      <ul>
+        <li><a href="../index.html">홈</a></li>
+        <li><a href="../index.html#works">작품</a></li>
+        <li><a href="../index.html#guestbook">방명록</a></li>
+        <li><a href="intro.html" aria-current="page">자기소개</a></li>
+      </ul>
+    </div>
+  </nav>
+  <div class="container">
+
+    <!-- 상단 한 줄 소개 -->
+    <header>
+      <div class="avatar">🌱</div>
+      <p class="name">홍길동 · 마케팅팀 직장인</p>
+      <h1 class="tagline">코드는 몰라도 괜찮아요,<br><em>AI로 반복 업무를 줄이는 법</em>을 배우고 있습니다.</h1>
+    </header>
+
+    <!-- 관심 분야 카드 -->
+    <section>
+      <h2>관심 분야</h2>
+      <div class="cards">
+        <article class="card">
+          <div class="icon">⚙️</div>
+          <h3>업무 자동화</h3>
+          <p>매일 반복되는 보고서 정리, 메일 분류, 데이터 취합을 AI와 노코드 도구로 자동화해 보고 있어요.</p>
+        </article>
+        <article class="card">
+          <div class="icon">💬</div>
+          <h3>프롬프트 작성</h3>
+          <p>AI에게 원하는 결과를 정확히 요청하는 방법을 연습하며, 나만의 프롬프트 모음집을 만들고 있어요.</p>
+        </article>
+        <article class="card">
+          <div class="icon">📚</div>
+          <h3>배움 기록 공유</h3>
+          <p>비개발자의 눈높이에서 시행착오와 배운 점을 기록하고, 동료들과 쉽게 나누는 것을 좋아해요.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 연락처 -->
+    <section>
+      <h2>연락처</h2>
+      <div class="contact">
+        <p>AI 자동화에 관심 있는 분이라면 누구든 편하게 연락 주세요. 함께 배우면 더 즐거워요!</p>
+        <ul>
+          <li><a href="mailto:hello@example.com">✉️ hello@example.com</a></li>
+          <li><a href="https://blog.example.com" target="_blank" rel="noopener">📝 블로그</a></li>
+          <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener">💼 LinkedIn</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <footer>© 2026 홍길동 · 오늘도 한 걸음씩</footer>
+  </div>
+</body>
+</html>

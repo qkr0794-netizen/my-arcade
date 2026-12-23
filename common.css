@@ -1,0 +1,37 @@
+/* 모든 페이지가 함께 쓰는 상단 메뉴 (index.html과 같은 분위기) */
+.site-nav {
+  --nav-bg: rgba(251, 247, 238, 0.92);
+  --nav-line: #EADFC9;
+  --nav-text: #3D3229;
+  --nav-muted: #7A6B5C;
+  --nav-accent: #C7834A;
+  --nav-accent-soft: #F4E6D4;
+  position: sticky; top: 0; left: 0; right: 0; z-index: 1000;
+  background: var(--nav-bg);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--nav-line);
+  font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  line-height: 1.7;
+}
+/* 3D처럼 화면 전체를 쓰는 페이지에서는 위에 떠 있게 */
+.site-nav.overlay { position: fixed; }
+
+.site-nav .inner {
+  max-width: 960px; margin: 0 auto; padding: 12px 24px;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+}
+.site-nav .logo { font-weight: 700; font-size: 16px; color: var(--nav-text); text-decoration: none; }
+.site-nav ul { list-style: none; display: flex; gap: 4px; flex-wrap: wrap; margin: 0; padding: 0; }
+.site-nav ul a {
+  display: block; text-decoration: none; font-size: 14.5px; color: var(--nav-muted);
+  padding: 4px 12px; border-radius: 999px; transition: background .2s, color .2s;
+}
+.site-nav ul a:hover { background: var(--nav-accent-soft); color: var(--nav-text); }
+.site-nav ul a[aria-current="page"] { background: var(--nav-accent); color: #fff; }
+
+@media (max-width: 560px) {
+  .site-nav .inner { padding: 10px 14px; justify-content: center; }
+  .site-nav .logo { display: none; }
+  .site-nav ul a { padding: 4px 10px; font-size: 14px; }
+}
